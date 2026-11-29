@@ -1,4 +1,4 @@
-FROM malisper/pgrust:v0.4-beta
+FROM docker.io/malisper/pgrust:v0.4-beta
 
 # The upstream entrypoint drops to UID 999 (postgres) after init; declaring
 # it satisfies the no-root constraint validator.

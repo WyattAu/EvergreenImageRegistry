@@ -24,6 +24,7 @@ hex = "0.4"
 regex = "1"
 walkdir = "2"
 anyhow = "1"
+atomic-write-kit = "0.1"  # crash-safe cache saves (estate dogfood; lib target atomic_write)
 thiserror = "2"
 tracing = "0.1"
 tracing-subscriber = "0.3"

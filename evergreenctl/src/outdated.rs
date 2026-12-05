@@ -27,7 +27,10 @@ fn save_cache(cache_path: &Path, cache: &Cache) -> Result<()> {
         std::fs::create_dir_all(parent)?;
     }
     let data = serde_json::to_string_pretty(cache)?;
-    std::fs::write(cache_path, data)?;
+    // Atomic replacement (temp + fsync + rename): a crash mid-write can
+    // no longer corrupt the freshness cache; the error propagates via
+    // anyhow (atomic_write::Error keeps the io::Error as its source).
+    atomic_write::write_atomic(cache_path, data.as_bytes())?;
     Ok(())
 }
 

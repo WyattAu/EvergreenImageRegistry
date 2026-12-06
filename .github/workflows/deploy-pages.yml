@@ -37,6 +37,7 @@ jobs:
 
       - name: Add llms.txt and robots.txt
         run: |
+          sudo chown -R $(id -u):$(id -g) _site 2>/dev/null || true
           printf '%s\n' "# Evergreen Image Registry" "" "> LTS container images by community efforts. Part of the WyattAu estate." \
             "## Docs" "" "- [Evergreen Image Registry site](https://evergreenimageregistry.wyattau.com/)" "- [Source](https://github.com/WyattAu/EvergreenImageRegistry)" \
             "- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)" "- [Estate tools](https://tools.wyattau.com/)" > _site/llms.txt

@@ -35,6 +35,12 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: Add llms.txt and robots.txt
+        run: |
+          printf '%s\n' "# Evergreen Image Registry" "" "> LTS container images by community efforts. Part of the WyattAu estate." \
+            "## Docs" "" "- [Evergreen Image Registry site](https://evergreenimageregistry.wyattau.com/)" "- [Source](https://github.com/WyattAu/EvergreenImageRegistry)" \
+            "- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)" "- [Estate tools](https://tools.wyattau.com/)" > _site/llms.txt
+          printf '%s\n' "User-agent: *" "Allow: /" > _site/robots.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
 

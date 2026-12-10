@@ -81,7 +81,7 @@ jobs:
 
   provenance:
     needs: build
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@bb91a05077afa6601a3d7538c4cbbdbf0abe7ed9
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@0e6b7f6378de8afbc8b31f7f6f820efc6d186552
     with:
       image: ghcr.io/${{ github.repository_owner }}/forgejo-runner-image
       digest: ${{ needs.build.outputs.digest }}

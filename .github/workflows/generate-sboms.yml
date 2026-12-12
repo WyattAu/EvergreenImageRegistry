@@ -115,6 +115,9 @@ jobs:
     needs: [discover]
     if: needs.discover.outputs.total != '0'
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     strategy:
       fail-fast: false

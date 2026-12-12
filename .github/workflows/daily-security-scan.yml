@@ -119,6 +119,9 @@ jobs:
     name: 'CVE Scan Batch ${{ matrix.batch }} (${{ matrix.count }} images)'
     needs: discover
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     strategy:
       fail-fast: false
@@ -253,6 +256,9 @@ jobs:
     name: 'SBOM Check Batch ${{ matrix.batch }}'
     needs: discover
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     strategy:
       fail-fast: false
@@ -491,6 +497,9 @@ jobs:
     name: Compliance Check
     needs: discover
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     steps:
       - name: Checkout repository
@@ -658,7 +667,7 @@ jobs:
           CRITICAL=${CRITICAL:-0}; HIGH=${HIGH:-0}; MEDIUM=${MEDIUM:-0}; LOW=${LOW:-0}
           CRITICAL=$(echo "$CRITICAL" | head -1 | tr -cd '0-9'); HIGH=$(echo "$HIGH" | head -1 | tr -cd '0-9')
           MEDIUM=$(echo "$MEDIUM" | head -1 | tr -cd '0-9'); LOW=$(echo "$LOW" | head -1 | tr -cd '0-9')
-          
+
           # Ensure numeric values
           CRITICAL=${CRITICAL:-0}
           HIGH=${HIGH:-0}

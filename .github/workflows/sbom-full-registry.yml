@@ -87,6 +87,9 @@ jobs:
     name: 'Generate SBOMs Batch ${{ matrix.batch }}'
     needs: coverage-report
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     strategy:
       fail-fast: false

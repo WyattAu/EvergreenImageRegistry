@@ -38,6 +38,9 @@ jobs:
   check-sizes:
     name: Check Image Sizes
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
     timeout-minutes: 180
     steps:
       - name: Checkout repository

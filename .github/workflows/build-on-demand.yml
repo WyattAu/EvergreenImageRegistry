@@ -145,6 +145,7 @@ jobs:
     needs: validate
     if: needs.validate.outputs.valid != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - run: |
           echo "::error::${{ needs.validate.outputs.error }}"
@@ -157,5 +158,6 @@ jobs:
       needs.validate.outputs.valid == 'true' && needs.discover.result == 'success' && needs.discover.outputs.total ==
       '0'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - run: echo "::notice::No images found for mode=${{ inputs.mode }} filter=${{ inputs.filter }}"

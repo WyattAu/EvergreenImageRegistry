@@ -44,6 +44,9 @@ jobs:
   bump:
     needs: check-upstream
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     timeout-minutes: 30
     outputs:
       has_changes: ${{ steps.detect.outputs.has_changes }}
@@ -237,6 +240,9 @@ jobs:
     needs: bump
     if: needs.bump.outputs.batch_count > 1
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     timeout-minutes: 30
     strategy:
       matrix:
@@ -354,6 +360,9 @@ jobs:
     needs: bump
     if: needs.bump.outputs.has_changes == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

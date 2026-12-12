@@ -59,6 +59,10 @@ jobs:
           - cockroachdb
           - tidb
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    timeout-minutes: 60
     steps:
       - name: Lowercase image prefix (GHCR requires lowercase)
         run: echo "IMAGE_PREFIX=$(echo '${{ env.IMAGE_PREFIX }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
@@ -110,6 +114,10 @@ jobs:
       inputs.image == 'all' ||
       inputs.image == 'envoy'
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    timeout-minutes: 30
     steps:
       - name: Lowercase image prefix (GHCR requires lowercase)
         run: echo "IMAGE_PREFIX=$(echo '${{ env.IMAGE_PREFIX }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"

@@ -250,6 +250,9 @@ jobs:
     needs: [check, bump]
     if: needs.bump.outputs.has_changes == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     timeout-minutes: 10
     # Advisory: PR creation needs the repository setting "Allow GitHub
     # Actions to create and approve pull requests". While that is off, this
@@ -394,6 +397,9 @@ jobs:
       needs.pr.result == 'success' &&
       inputs.dry_run != 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

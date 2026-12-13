@@ -47,8 +47,10 @@ jobs:
           version: 'v3.14.0'
 
       - name: Login to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io \
+          echo "${GITHUB_TOKEN}" | helm registry login ghcr.io \
             --username ${{ github.actor }} \
             --password-stdin
 

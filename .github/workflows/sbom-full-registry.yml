@@ -25,6 +25,20 @@ on:
         required: false
         default: '4'
         type: string
+  # CI-CORE C5: the one SBOM implementation; generate-sboms.yml is a thin
+  # caller (image filter + weekly cadence) instead of a second copy.
+  workflow_call:
+    inputs:
+      force:
+        description: 'Regenerate even if SBOM exists'
+        required: false
+        default: false
+        type: boolean
+      image_filter:
+        description: 'Only this image (empty = all)'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: sbom-full-registry
@@ -126,6 +140,11 @@ jobs:
           for manifest in images/*/manifest.toml; do
             [ -f "$manifest" ] || continue
             img=$(basename "$(dirname "$manifest")")
+
+            # Caller image filter (CI-CORE C5 caller input)
+            if [ -n "${{ inputs.image_filter }}" ] && [ "$img" != "${{ inputs.image_filter }}" ]; then
+              continue
+            fi
 
             INDEX=$((INDEX + 1))
             # Round-robin assignment
@@ -239,7 +258,7 @@ jobs:
           fi
 
       - name: Commit SBOMs
-        if: inputs.force == 'true'
+        if: always()
         run: |
           git add images/*/sbom.spdx.json
           git diff --cached --quiet || git commit -m "$(cat <<'EOF'

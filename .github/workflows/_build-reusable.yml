@@ -4,6 +4,17 @@
 # This is a reusable workflow that provides the actual build, test, and push
 # logic. It is called by build-on-push.yml, build-nightly.yml, and
 # build-on-demand.yml with different image matrices.
+#
+# CI-CORE C5 recorded exceptions (2026-12-13 audit): these variants
+# deliberately do NOT route through this workflow because it lacks the
+# capability they need; each is a future routing candidate, not sprawl:
+#   build-fips.yml, fips-build-push.yml  -> needs a `build-args` input
+#                                          (FIPS toolchain/base posture)
+#   multi-arch-build.yml                -> needs a `platforms` input
+#                                          (s390x/ppc64le beyond amd64+arm64)
+#                                          + tier-1 change detection
+#   musl-rebuild.yml                    -> needs a `base-override` input
+# Adding those inputs is the routing path; do not delete the variants.
 # =============================================================================
 
 name: _Build Images (reusable)

@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Set up Helm
-        uses: azure/setup-helm@b7cb6a40fe7ad7b395195b05d0dbb132f42e0074
+        uses: azure/setup-helm@4d54ae551f82e77ff2939bbc3ed9596a193c1be1
         with:
           version: 'v3.14.0'
 

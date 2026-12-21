@@ -1,5 +1,5 @@
 # =============================================================================
-# kit-rust: estate CI toolchain image for kit-fj-v1 rust quality gates.
+# kit-rust: estate CI toolchain image for kit-fj rust quality gates.
 # Everything the rust-kit gate needs at run time. A job's only network
 # dependency is crates.io (the ecosystem; supply-chain covered by cargo-vet).
 # Base digest-pinned; tool versions pinned to crates.io latest at bake time.
@@ -27,6 +27,18 @@ RUN cargo install --locked --version 0.22.3 cargo-deny \
  && cargo install --locked --version 0.6.48 cargo-hack \
  && cargo install --locked --version 0.9.4 cargo-llvm-cov \
  && cargo install --locked --version 0.9.154 cargo-nextest
+
+# Link speed: mold for the GNU linux target (target-scoped; wasm/embedded unaffected)
+RUN apt-get update && apt-get install -y --no-install-recommends mold \
+    && rm -rf /var/lib/apt/lists/* \
+ && ln -sf /usr/bin/mold /usr/bin/ld.mold \
+ && mkdir -p "$CARGO_HOME" \
+ && printf '[target.x86_64-unknown-linux-gnu]\nrustflags = ["-C", "link-arg=-fuse-ld=mold"]\n' > "$CARGO_HOME/config.toml"
+
+# sccache client (INERT by default: no RUSTC_WRAPPER default — enable per-wave via
+# env RUSTC_WRAPPER=sccache SCCACHE_SERVER_ADDR=tcp://192.168.0.120:4226 when the
+# shared server is trusted for the wave)
+RUN cargo install --locked --version 0.22.0 sccache
 
 # System deps the gate scripts and provision step expect
 RUN apt-get update && apt-get install -y --no-install-recommends \

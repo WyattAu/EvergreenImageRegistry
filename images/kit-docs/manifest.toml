@@ -1,0 +1,20 @@
+[metadata]
+tier = "standard"
+name = "kit-docs"
+version = "1.0.0"
+description = "Estate CI image for kit-fj-v1 docs gates (doc-lint + spec-audit)"
+
+[build]
+base = "catthehacker/ubuntu:act-latest@sha256:a885eaefeb10d9db35910b6932bdb3d9d03137956d24460974df78d753a9c5f8"
+user = "root"
+
+[source]
+type = "github"
+url = "https://github.com/microsoft/markdownlint"
+
+[labels]
+"org.opencontainers.image.title" = "kit-docs"
+"org.opencontainers.image.description" = "Estate CI docs gate image: node24 + markdownlint-cli@0.50.1 + python3 + pyyaml"
+"evergreen.base.image" = "catthehacker/ubuntu:act-latest"
+"evergreen.image.tier" = "standard"
+"evergreen.ci.gate" = "kit-fj-v1-docs"

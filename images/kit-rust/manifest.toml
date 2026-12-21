@@ -1,0 +1,21 @@
+[metadata]
+tier = "standard"
+name = "kit-rust"
+version = "1.0.0"
+description = "Estate CI toolchain image for kit-fj-v1 rust quality gates"
+
+[build]
+base = "catthehacker/ubuntu:act-latest@sha256:a885eaefeb10d9db35910b6932bdb3d9d03137956d24460974df78d753a9c5f8"
+user = "root"
+
+[source]
+type = "github"
+url = "https://github.com/rust-lang/rust"
+
+[labels]
+"org.opencontainers.image.title" = "kit-rust"
+"org.opencontainers.image.description" = "Estate CI toolchain image: rust stable + clippy/rustfmt/llvm-tools, wasm + embedded lanes, gate tools (nextest/deny/vet/machete/hack/llvm-cov), pyyaml"
+"evergreen.base.image" = "catthehacker/ubuntu:act-latest"
+"evergreen.image.tier" = "standard"
+"evergreen.ci.gate" = "kit-fj-v1"
+"evergreen.ci.rust" = "1.100.1"

@@ -118,6 +118,8 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable (defaults, matches repo-wide pin)
+        with:
+          toolchain: stable
 
       - name: Run constraint validation
         run: |
